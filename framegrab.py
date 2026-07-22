@@ -146,29 +146,28 @@ def _extract_last_frame(video_path):
         cap.release()
         raise RuntimeError("Cannot determine frame count")
 
-    # Scan backwards up to 60 frames (2s at 30fps) to find the last non-black frame
-    max_scan = min(60, total)
-    last_valid = None
-    for offset in range(1, max_scan + 1):
-        pos = total - offset
-        if pos < 0:
-            break
-        cap.set(cv2.CAP_PROP_POS_FRAMES, pos)
+    # Seek once near the end, then read forward sequentially.
+    # cap.set(POS_FRAMES) is unreliable for compressed video; sequential reads are reliable.
+    lookback = min(60, total)
+    seek_pos = max(0, total - lookback)
+    cap.set(cv2.CAP_PROP_POS_FRAMES, seek_pos)
+
+    # Collect all readable frames from seek_pos to EOF
+    frames = []
+    while True:
         ret, frame = cap.read()
-        if not ret or frame is None:
-            continue
-        # Near-black: mean brightness < 5 out of 255
+        if not ret:
+            break
+        frames.append(frame)
+    cap.release()
+
+    # Scan backwards through collected frames to find the last non-black one
+    for frame in reversed(frames):
         if cv2.mean(frame)[0] > 5.0:
             last_valid = frame
             break
-
-    if last_valid is None:
-        cap.set(cv2.CAP_PROP_POS_FRAMES, max(0, total - 1))
-        ret, frame = cap.read()
-        if ret and frame is not None:
-            last_valid = frame
-
-    cap.release()
+    else:
+        last_valid = frames[-1] if frames else None
 
     if last_valid is None:
         raise RuntimeError("Failed to read last frame")
