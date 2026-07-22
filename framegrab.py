@@ -130,7 +130,7 @@ def _extract_first_frame(video_path):
     if not ret or frame is None:
         raise RuntimeError("Failed to read first frame")
 
-    out_path = _output_path(video_path, "_first.png")
+    out_path = _output_path(video_path, "_first.jpg")
     _imwrite(out_path, frame)
     return out_path
 
@@ -173,7 +173,7 @@ def _extract_last_frame(video_path):
     if last_valid is None:
         raise RuntimeError("Failed to read last frame")
 
-    out_path = _output_path(video_path, "_last.png")
+    out_path = _output_path(video_path, "_last.jpg")
     _imwrite(out_path, last_valid)
     return out_path
 
@@ -185,10 +185,10 @@ def _output_path(video_path, suffix):
 
 
 def _imwrite(path, img):
-    """Write PNG using imencode + binary file write (bypasses OpenCV unicode path bug)"""
-    success, buf = cv2.imencode('.png', img, [cv2.IMWRITE_PNG_COMPRESSION, 0])
+    """Write JPG using imencode + binary file write (bypasses OpenCV unicode path bug)"""
+    success, buf = cv2.imencode('.jpg', img, [cv2.IMWRITE_JPEG_QUALITY, 95])
     if not success:
-        raise RuntimeError("PNG encoding failed")
+        raise RuntimeError("JPG encoding failed")
     with open(path, "wb") as f:
         f.write(buf.tobytes())
 

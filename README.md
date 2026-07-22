@@ -1,6 +1,6 @@
 # 🎞️ FrameGrab (帧取)
 
-> **将导出视频首帧和尾帧的功能集成到鼠标右键菜单**
+> **将导出视频首帧和尾帧（JPG）的功能集成到鼠标右键菜单**
 
 [![Version](https://img.shields.io/badge/version-3.0-blue)](../../releases/latest)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
@@ -11,7 +11,7 @@
 
 ## 📖 一句话
 
-右键任意视频文件 → 导出首帧 / 导出尾帧 → 无损 PNG，就这么简单。
+右键任意视频文件 → 导出首帧 / 导出尾帧 → 高质量 JPG，就这么简单。
 
 主要用于 AI 视频分段生成时，拿上一段的尾帧作为下一段生成的起始参考图。
 
@@ -19,7 +19,7 @@
 
 - 🖱️ **右键菜单集成** — 无需打开任何软件，右键视频直接导出
 - 🎞️ **23 种视频格式** — mp4、mov、avi、mkv、webm、wmv、flv、m4v、3gp、ts、mts、m2ts、ogv、asf、rm、rmvb、vob、divx、mxf、mpg、mpeg、f4v、m2v
-- 🖼️ **无损 PNG** — 零压缩，保留每一像素的原始画质
+- 🖼️ **高质量 JPG** — 视频帧无需透明通道，JPG 更通用且体积更小
 - ⚡ **智能尾帧** — 自动跳过末尾可能的黑屏帧，确保抓到真正有效画面
 - 🏠 **完整 Windows 集成** — 开始菜单快捷方式、控制面板卸载、文件属性版本信息
 - 🛡️ **干净安装** — 不修改任何现有右键菜单项，仅新增两个选项
