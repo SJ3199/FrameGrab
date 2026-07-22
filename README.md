@@ -1,8 +1,6 @@
 # 🎞️ FrameGrab (帧取)
 
-> **Right-click any video → export first/last frame as lossless PNG**
->
-> AI 视频分段生成时，提取上一段尾帧作为下一段的起始参考图，确保画面流畅过渡
+> **将导出视频首帧和尾帧的功能集成到鼠标右键菜单**
 
 [![Version](https://img.shields.io/badge/version-3.0-blue)](../../releases/latest)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
@@ -11,13 +9,11 @@
 
 ---
 
-## 📖 解决了什么问题
+## 📖 一句话
 
-AI 视频生成时，一段视频往往需要拆成多段分别生成。**下一段的起始画面必须与上一段的尾帧一致**，否则拼接时就会出现跳帧、闪烁、风格断裂。
+右键任意视频文件 → 导出首帧 / 导出尾帧 → 无损 PNG，就这么简单。
 
-FrameGrab 右键导出上一段视频的尾帧（无损 PNG），作为 AI 生成下一段的起始参考图。同时也支持导出首帧用于其他场景。
-
-> 💡 典型流程：视频A → 导出尾帧 → 作为参考图生成视频B → 导出尾帧 → 生成视频C → ...
+主要用于 AI 视频分段生成时，拿上一段的尾帧作为下一段生成的起始参考图。
 
 ## ✨ 功能
 
